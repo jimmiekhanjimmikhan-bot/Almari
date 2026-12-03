@@ -1,5 +1,4 @@
 const {onValueCreated}=require("firebase-functions/v2/database");
-const {onRequest}=require("firebase-functions/v2/https");
 const admin=require("firebase-admin");
 admin.initializeApp();
 const db=admin.database();
