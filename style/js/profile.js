@@ -1,1 +1,2 @@
-// Profile: user data api('/me') se load karna
+const addAddress=[...document.querySelectorAll('button')].find(b=>/Add New Address/i.test(b.textContent));
+if(addAddress)addAddress.onclick=()=>{const value=prompt('Enter your delivery address:');if(!value||!value.trim())return;const box=document.createElement('div');box.className='card';box.style.border='1px solid #eee';const b=document.createElement('b');b.textContent='New Address';const p=document.createElement('p');p.textContent=value.trim();box.append(b,p);const list=addAddress.parentElement.nextElementSibling;if(list)list.appendChild(box);almariToast('Address added on this device. Account sync needs a backend.')};
