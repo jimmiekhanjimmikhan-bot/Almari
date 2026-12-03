@@ -1,4 +1,4 @@
 const count=document.getElementById('cnt');
-function update(){const cards=[...document.querySelectorAll('.wishlist-item')];if(count)count.textContent=cards.length+' items saved to your wishlist';}
+function update(){const cards=[...document.querySelectorAll('.card.tc')];if(count)count.textContent=cards.length+' items saved to your wishlist';}
 document.querySelectorAll('.card.tc').forEach(card=>{const buttons=card.querySelectorAll('button');buttons.forEach(b=>{if(/remove/i.test(b.textContent))b.addEventListener('click',()=>{card.remove();update();});else if(/move to cart/i.test(b.textContent))b.addEventListener('click',()=>{const name=card.querySelector('b')?.textContent||'Saved product';const price=card.querySelector('.pr')?.textContent||'';const image=card.querySelector('img')?.src||productImageFor(name);const items=cartItems();const old=items.find(x=>x.name===name);if(old)old.qty++;else items.push({name,price,image,qty:1});almariSet('cart',items);updateCartCount();almariToast(name+' moved to your cart');card.remove();update();});});});
 update();
