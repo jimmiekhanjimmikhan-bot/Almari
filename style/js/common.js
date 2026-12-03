@@ -6,7 +6,7 @@ const ALMARI_IMAGES={
  shoe:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=720&q=85',
  blender:'https://images.unsplash.com/photo-1570222094114-d054a817e56b?w=720&q=85',
  backpack:'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=720&q=85',
- lamp:'https://images.unsplash.com/photo-150 illuminate?w=720&q=85',
+ lamp:'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=720&q=85',
  mug:'https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=720&q=85',
  serum:'https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=720&q=85',
  shirt:'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=720&q=85',
