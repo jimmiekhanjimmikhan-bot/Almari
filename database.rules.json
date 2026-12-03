@@ -9,6 +9,7 @@
       }
     },
     "messages": {
+      ".read": "auth != null && auth.token.admin === true",
       "$uid": {
         ".read": "auth != null && (auth.uid === $uid || auth.token.admin === true)",
         "$messageId": {
