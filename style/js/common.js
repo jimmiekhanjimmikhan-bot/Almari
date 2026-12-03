@@ -55,7 +55,7 @@ function almariToast(message){let t=document.getElementById('almari-toast');if(!
 function cartItems(){return almariGet('cart',[])}
 function updateCartCount(){const el=document.getElementById('almari-cart-count');if(el)el.textContent=cartItems().reduce((n,p)=>n+(p.qty||1),0)}
 function addToCart(card,goCheckout=false){
- const name=card.querySelector('b')?.textContent?.trim()||card.querySelector('h2')?.textContent?.trim()||'Selected product';
+ const name=card.querySelector('h2')?.textContent?.trim()||card.querySelector('b')?.textContent?.trim()||'Selected product';
  const priceText=card.querySelector('.pr,.price')?.textContent||'';
  const image=card.querySelector('img')?.src||productImageFor(name);
  const list=cartItems();const found=list.find(p=>p.name===name);if(found)found.qty++;else list.push({name,price:priceText,image,qty:1});
@@ -72,7 +72,7 @@ function showCart(){
  const checkout=modal.querySelector('#almari-checkout');if(checkout)checkout.onclick=()=>{almariToast('Checkout is a demo until a secure order and payment backend is connected.');};
 }
 function setupImages(){
- document.querySelectorAll('.pc,.item').forEach(card=>{const box=card.querySelector('.im');if(!box||box.querySelector('img'))return;const name=card.querySelector('b')?.textContent||card.textContent;const img=document.createElement('img');img.src=productImageFor(name);img.alt=name;img.loading='lazy';box.replaceChildren(img)});
+ document.querySelectorAll('.im').forEach(box=>{if(box.querySelector('img'))return;const card=box.closest('.pc,.item,.card')||box.parentElement;const name=card.querySelector('b')?.textContent||card.textContent;const img=document.createElement('img');img.src=productImageFor(name);img.alt=name;img.loading='lazy';box.replaceChildren(img)});
  const big=document.querySelector('.big');if(big&&!big.querySelector('img')){const img=document.createElement('img');img.src=productImageFor(document.querySelector('.pd h2')?.textContent||'headphones');img.alt=document.querySelector('.pd h2')?.textContent||'Product photo';big.replaceChildren(img)}
  document.querySelectorAll('.thumbs div').forEach((box,i)=>{if(box.querySelector('img'))return;const img=document.createElement('img');img.src=productImageFor(document.querySelector('.pd h2')?.textContent||'headphones');img.alt='Product view '+(i+1);box.replaceChildren(img)});
  document.querySelectorAll('.ico').forEach(box=>{if(box.querySelector('img'))return;const txt=box.parentElement?.textContent||'';const img=document.createElement('img');img.src=/phone/i.test(txt)?'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80':/email/i.test(txt)?'https://images.unsplash.com/photo-1557200134-90327ee9fafa?w=400&q=80':/address/i.test(txt)?'https://images.unsplash.com/photo-1560520653-9e0e4c89eb11?w=400&q=80':ALMARI_IMAGES.headphone;img.alt='';box.replaceChildren(img)});
