@@ -54,11 +54,11 @@ function footer(){return `<footer class="ftr"><div class="wrap"><div class="cols
 function almariToast(message){let t=document.getElementById('almari-toast');if(!t){t=document.createElement('div');t.id='almari-toast';t.className='almari-toast';document.body.appendChild(t)}t.textContent=message;t.classList.add('show');clearTimeout(t._timer);t._timer=setTimeout(()=>t.classList.remove('show'),2600)}
 function cartItems(){return almariGet('cart',[])}
 function updateCartCount(){const el=document.getElementById('almari-cart-count');if(el)el.textContent=cartItems().reduce((n,p)=>n+(p.qty||1),0)}
-function addToCart(card,goCheckout=false){
+function addToCart(card,goCheckout=false,quantity=1){
  const name=card.querySelector('h2')?.textContent?.trim()||card.querySelector('b')?.textContent?.trim()||'Selected product';
  const priceText=card.querySelector('.pr,.price')?.textContent||'';
  const image=card.querySelector('img')?.src||productImageFor(name);
- const list=cartItems();const found=list.find(p=>p.name===name);if(found)found.qty++;else list.push({name,price:priceText,image,qty:1});
+ const list=cartItems();const found=list.find(p=>p.name===name);if(found)found.qty+=quantity;else list.push({name,price:priceText,image,qty:quantity});
  almariSet('cart',list);updateCartCount();almariToast(name+' added to your cart');
  if(goCheckout)showCart();
 }
@@ -91,6 +91,6 @@ document.addEventListener('DOMContentLoaded',()=>{
  const toggle=document.getElementById('almari-menu-toggle'),menu=document.getElementById('almari-menu');
  if(toggle&&menu)toggle.addEventListener('click',()=>{const open=menu.hidden;menu.hidden=!open;toggle.setAttribute('aria-expanded',String(open));toggle.classList.toggle('active',open)});
  document.addEventListener('click',e=>{if(e.target.closest('[data-cart-open]')){e.preventDefault();showCart()}});
- document.addEventListener('click',e=>{const b=e.target.closest('.pc .btn,.pd .btn');if(!b)return;const card=b.closest('.pc')||document.querySelector('.pd');if(/buy now/i.test(b.textContent)){addToCart(card,true)}else if(/cart/i.test(b.textContent)){addToCart(card)}});
+ document.addEventListener('click',e=>{const b=e.target.closest('.pc .btn,.pd .btn');if(!b)return;const card=b.closest('.pc')||document.querySelector('.pd');if(/buy now/i.test(b.textContent)){addToCart(card,true,Number(document.getElementById('q')?.textContent)||1)}else if(/cart/i.test(b.textContent)){addToCart(card,false,Number(document.getElementById('q')?.textContent)||1)}});
 });
 async function api(path,opts={}){const c=window.ALMARI_CONFIG;if(!c?.API_BASE_URL)throw new Error('Almari API is not configured. Add a secure backend configuration first.');const token=localStorage.getItem(c.AUTH_TOKEN_KEY)||'';const r=await fetch(c.API_BASE_URL+path,{headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},...opts});if(!r.ok)throw new Error('Request failed: '+r.status);return r.json()}
