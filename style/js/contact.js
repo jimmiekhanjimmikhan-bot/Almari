@@ -1,1 +1,2 @@
-document.getElementById("f").onsubmit=e=>{e.preventDefault();/* TODO: api("/contact") */alert("Message sent!");e.target.reset()};
+const form=document.getElementById('f');
+if(form)form.addEventListener('submit',e=>{e.preventDefault();const fields=form.querySelectorAll('input,textarea');const name=fields[0]?.value.trim(),email=fields[1]?.value.trim(),message=fields[2]?.value.trim();if(!name||!email||!message){almariToast('Please complete all fields.');return}const list=almariGet('contact_messages',[]);list.push({name,email,message,createdAt:new Date().toISOString()});almariSet('contact_messages',list);form.reset();almariToast('Message saved in this browser only. Connect the store backend to deliver it to support.')});
