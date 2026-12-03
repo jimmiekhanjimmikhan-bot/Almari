@@ -33,21 +33,3 @@ exports.notifySiteUpdate=onValueCreated("/siteUpdates/{updateId}",async event=>{
  const users=Object.keys(tokens.val()||{});
  await Promise.all(users.map(uid=>sendToUser(uid,update.title||"Almari update",update.body||"There is a new update on Almari.",{type:"siteUpdate",id:event.params.updateId})));
 });
-exports.setAdminClaim=onRequest(async(req,res)=>{
- res.set("Access-Control-Allow-Origin","https://almari.pk");
- res.set("Access-Control-Allow-Methods","POST,OPTIONS");
- res.set("Access-Control-Allow-Headers","Content-Type,Authorization");
- if(req.method==="OPTIONS")return res.status(204).send("");
- if(req.method!=="POST")return res.status(405).send("Method not allowed");
- const authHeader=req.headers.authorization||"";
- try{
-  const token=await admin.auth().verifyIdToken(authHeader.replace(/^Bearer /,""));
-  const bootstrapUid=process.env.ADMIN_BOOTSTRAP_UID;
-  if(!bootstrapUid||token.uid!==bootstrapUid)return res.status(403).send("Not allowed");
-  const uid=String(req.body?.uid||"");
-  if(!uid)return res.status(400).send("Missing uid");
-  await admin.auth().setCustomUserClaims(uid,{admin:true});
-  await db.ref("admins/"+uid).set(true);
-  return res.json({ok:true});
- }catch(e){return res.status(401).send("Unauthorized");}
-});
