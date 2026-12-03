@@ -1,0 +1,50 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "users": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.token.admin === true)",
+        ".write": "auth != null && (auth.uid === $uid || auth.token.admin === true)"
+      }
+    },
+    "messages": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.token.admin === true)",
+        ".write": "auth != null && (auth.token.admin === true || (auth.uid === $uid && newData.hasChildren(['senderUid','senderRole','text','createdAt']) && newData.child('senderUid').val() === auth.uid && newData.child('senderRole').val() === 'user'))"
+      }
+    },
+    "deviceTokens": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.token.admin === true)",
+        ".write": "auth != null && (auth.uid === $uid || auth.token.admin === true)"
+      }
+    },
+    "siteUpdates": {
+      ".read": "auth != null",
+      ".write": "auth != null && auth.token.admin === true"
+    },
+    "admins": {
+      ".read": "auth != null && auth.token.admin === true",
+      ".write": "auth != null && auth.token.admin === true"
+    },
+    "products": {
+      ".read": true,
+      "$productId": {
+        ".write": "auth != null && auth.token.admin === true"
+      }
+    },
+    "orders": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.token.admin === true)",
+        ".write": "auth != null && (auth.uid === $uid || auth.token.admin === true)"
+      }
+    },
+    "contactMessages": {
+      "$messageId": {
+        ".write": "auth != null && newData.child('senderUid').val() === auth.uid",
+        ".read": "auth != null && auth.token.admin === true"
+      }
+    }
+  }
+}
