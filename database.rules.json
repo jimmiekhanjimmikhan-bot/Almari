@@ -11,7 +11,10 @@
     "messages": {
       "$uid": {
         ".read": "auth != null && (auth.uid === $uid || auth.token.admin === true)",
-        ".write": "auth != null && (auth.token.admin === true || (auth.uid === $uid && newData.hasChildren(['senderUid','senderRole','text','createdAt']) && newData.child('senderUid').val() === auth.uid && newData.child('senderRole').val() === 'user'))"
+        "$messageId": {
+          ".write": "auth != null && (auth.token.admin === true || (auth.uid === $uid && !data.exists() && newData.child('senderUid').val() === auth.uid && newData.child('senderRole').val() === 'user'))",
+          ".validate": "newData.hasChildren(['senderUid','senderRole','text','createdAt']) && newData.child('text').isString() && newData.child('text').val().length <= 2000"
+        }
       }
     },
     "deviceTokens": {
@@ -37,7 +40,7 @@
     "orders": {
       "$uid": {
         ".read": "auth != null && (auth.uid === $uid || auth.token.admin === true)",
-        ".write": "auth != null && (auth.uid === $uid || auth.token.admin === true)"
+        ".write": "auth != null && auth.token.admin === true"
       }
     },
     "contactMessages": {
