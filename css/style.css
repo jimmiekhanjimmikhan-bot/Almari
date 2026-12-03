@@ -103,3 +103,6 @@ table{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--r)
 .cart-actions button{border:1px solid #ddd;background:#fff;border-radius:6px;padding:4px 9px;cursor:pointer}
 .cart-footer{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
 @media(max-width:800px){.hdr .wrap{display:flex;flex-wrap:nowrap;gap:10px}.hdr .search{order:3;flex-basis:100%;width:100%}.hdr .wrap{flex-wrap:wrap}.icons{margin-left:auto;gap:10px}.menu-toggle{order:2}.menu-panel{top:118px}.hdr .logo{font-size:25px}}
+
+@media(max-width:800px){.adm aside.mobile-open{display:block;position:absolute;z-index:80;left:0;top:130px;width:min(280px,85vw);box-shadow:0 12px 30px rgba(0,0,0,.2)}.admin-menu-toggle{margin:12px;display:flex}}
+@media(min-width:801px){.admin-menu-toggle{display:none}}
