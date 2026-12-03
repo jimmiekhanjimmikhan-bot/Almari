@@ -106,3 +106,5 @@ table{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--r)
 
 @media(max-width:800px){.adm aside.mobile-open{display:block;position:absolute;z-index:80;left:0;top:130px;width:min(280px,85vw);box-shadow:0 12px 30px rgba(0,0,0,.2)}.admin-menu-toggle{margin:12px;display:flex}}
 @media(min-width:801px){.admin-menu-toggle{display:none}}
+
+.im img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
