@@ -1,20 +1,20 @@
 const LOGO='<svg viewBox="0 0 30 34" aria-hidden="true"><path d="M8 11V8a7 7 0 0114 0v3" fill="none" stroke="#e8711a" stroke-width="3"/><rect x="2" y="11" width="26" height="21" rx="3" fill="#e8711a"/></svg>';
 const ALMARI_IMAGES={
- headphone:'https://images.unsplash.com/photo-1505740420928-5e560c06d30b?w=720&q=85',
- earbuds:'https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=720&q=85',
- watch:'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=720&q=85',
- shoe:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=720&q=85',
- blender:'https://images.unsplash.com/photo-1570222094114-d054a817e56b?w=720&q=85',
- backpack:'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=720&q=85',
- lamp:'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=720&q=85',
- mug:'https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=720&q=85',
- serum:'https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=720&q=85',
- shirt:'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=720&q=85',
- lipstick:'https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=720&q=85',
- bottle:'https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=720&q=85',
- hoodie:'https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=720&q=85',
- sunglasses:'https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=720&q=85',
- jacket:'https://images.unsplash.com/photo-1548883354-7622d03aca27?w=720&q=85'
+ headphone:'https://images.unsplash.com/photo-1505740420928-5e560c06d30b?w=480&q=72',
+ earbuds:'https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=480&q=72',
+ watch:'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=480&q=72',
+ shoe:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=480&q=72',
+ blender:'https://images.unsplash.com/photo-1570222094114-d054a817e56b?w=480&q=72',
+ backpack:'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=480&q=72',
+ lamp:'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=480&q=72',
+ mug:'https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=480&q=72',
+ serum:'https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=480&q=72',
+ shirt:'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=480&q=72',
+ lipstick:'https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=480&q=72',
+ bottle:'https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=480&q=72',
+ hoodie:'https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=480&q=72',
+ sunglasses:'https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=480&q=72',
+ jacket:'https://images.unsplash.com/photo-1548883354-7622d03aca27?w=480&q=72'
 };
 function productImageFor(text){
  const s=String(text||'').toLowerCase();
@@ -72,9 +72,9 @@ function showCart(){
  const checkout=modal.querySelector('#almari-checkout');if(checkout)checkout.onclick=()=>{almariToast('Checkout is a demo until a secure order and payment backend is connected.');};
 }
 function setupImages(){
- document.querySelectorAll('.im').forEach(box=>{if(box.querySelector('img'))return;const card=box.closest('.pc,.item,.card')||box.parentElement;const name=card.querySelector('b')?.textContent||card.textContent;const img=document.createElement('img');img.src=productImageFor(name);img.alt=name;img.loading='lazy';box.replaceChildren(img)});
- const big=document.querySelector('.big');if(big&&!big.querySelector('img')){const img=document.createElement('img');img.src=productImageFor(document.querySelector('.pd h2')?.textContent||'headphones');img.alt=document.querySelector('.pd h2')?.textContent||'Product photo';big.replaceChildren(img)}
- document.querySelectorAll('.thumbs div').forEach((box,i)=>{if(box.querySelector('img'))return;const img=document.createElement('img');img.src=productImageFor(document.querySelector('.pd h2')?.textContent||'headphones');img.alt='Product view '+(i+1);box.replaceChildren(img)});
+ document.querySelectorAll('.im').forEach(box=>{if(box.querySelector('img'))return;const card=box.closest('.pc,.item,.card')||box.parentElement;const name=card.querySelector('b')?.textContent||card.textContent;const img=document.createElement('img');img.src=productImageFor(name);img.alt=name;img.loading='lazy';img.decoding='async';box.replaceChildren(img)});
+ const big=document.querySelector('.big');if(big&&!big.querySelector('img')){const img=document.createElement('img');img.src=productImageFor(document.querySelector('.pd h2')?.textContent||'headphones');img.alt=document.querySelector('.pd h2')?.textContent||'Product photo';img.loading='eager';img.decoding='async';big.replaceChildren(img)}
+ document.querySelectorAll('.thumbs div').forEach((box,i)=>{if(box.querySelector('img'))return;const img=document.createElement('img');img.src=productImageFor(document.querySelector('.pd h2')?.textContent||'headphones');img.alt='Product view '+(i+1);img.loading='lazy';img.decoding='async';box.replaceChildren(img)});
  document.querySelectorAll('.ico').forEach(box=>{if(box.querySelector('img'))return;const txt=box.parentElement?.textContent||'';const img=document.createElement('img');img.src=/phone/i.test(txt)?'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80':/email/i.test(txt)?'https://images.unsplash.com/photo-1557200134-90327ee9fafa?w=400&q=80':/address/i.test(txt)?'https://images.unsplash.com/photo-1560520653-9e0e4c89eb11?w=400&q=80':ALMARI_IMAGES.headphone;img.alt='';box.replaceChildren(img)});
 }
 function setupSearch(){
