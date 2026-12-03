@@ -1,2 +1,4 @@
-document.getElementById("eye").onclick=e=>{e.preventDefault();const p=document.getElementById("pw");p.type=p.type==="password"?"text":"password"};
-document.getElementById("f").onsubmit=e=>{e.preventDefault();/* TODO: api("/auth/login",{method:"POST",body:JSON.stringify({...})}) */alert("Login submit - API baad mein connect hogi")};
+const eye=document.getElementById('eye');if(eye)eye.onclick=e=>{e.preventDefault();const p=document.getElementById('pw');if(p)p.type=p.type==='password'?'text':'password'};
+const form=document.getElementById('f');if(form)form.addEventListener('submit',e=>{e.preventDefault();const email=form.querySelector('input[type=email]')?.value.trim(),password=document.getElementById('pw')?.value||'';if(!email||password.length<6){almariToast('Enter a valid email and password (at least 6 characters).');return}almariToast('Login is not connected yet. A secure authentication backend is required; no password was saved.')});
+const signup=[...document.querySelectorAll('a')].find(a=>/Sign Up/i.test(a.textContent));if(signup)signup.addEventListener('click',e=>{e.preventDefault();almariToast('Sign-up will work after secure account registration is connected.')});
+document.querySelectorAll('.cols3 button').forEach(b=>b.addEventListener('click',()=>almariToast(b.textContent.trim()+' sign-in is not configured yet.')));
