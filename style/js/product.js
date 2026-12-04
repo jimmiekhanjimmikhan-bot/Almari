@@ -1,25 +1,38 @@
 document.addEventListener('DOMContentLoaded',()=>{
  const params=new URLSearchParams(location.search);
- const name=params.get('name');
+ const name=(params.get('name')||'Wireless Headphones').trim().slice(0,100);
  const title=document.querySelector('.pd h2');
  const breadcrumb=document.querySelector('.wrap > p');
- if(name&&title){
-  const safeName=name.slice(0,100);
-  title.textContent=safeName;
-  document.title=safeName+' | Almari';
-  if(breadcrumb)breadcrumb.textContent='Home › Products › '+safeName;
-  const priceMap={
-   'Wireless Earbuds Pro':'Rs. 3,499','Smart Watch Series X':'Rs. 7,999',"Men's Running Sneakers":'Rs. 4,299',
-   'Kitchen Blender 500W':'Rs. 5,499','Travel Backpack Waterproof':'Rs. 2,899','LED Desk Lamp':'Rs. 2,199',
-   'Wireless Headphones':'₹1,299','Running Shoes':'₹2,499','Ceramic Coffee Mug':'₹399','Face Serum':'₹749',
-   'Smartwatch':'₹3,999','Cotton T-shirt':'₹599','Desk Lamp':'₹1,199','Lipstick':'₹349'
-  };
+ const products={
+  'Wireless Earbuds Pro':{price:'Rs. 3,499',description:'Enjoy clear wireless audio in a compact design, with a comfortable fit for music, calls and everyday use.'},
+  'Smart Watch Series X':{price:'Rs. 7,999',description:'Track your daily activity, check notifications and stay connected with a stylish smartwatch designed for everyday use.'},
+  "Men's Running Sneakers":{price:'Rs. 4,299',description:'Lightweight running sneakers designed for everyday comfort, walking and active use.'},
+  'Kitchen Blender 500W':{price:'Rs. 5,499',description:'A practical 500W kitchen blender for preparing smoothies, sauces and everyday kitchen mixes.'},
+  'Travel Backpack Waterproof':{price:'Rs. 2,899',description:'A versatile water-resistant backpack with useful storage for commuting, travel and everyday carry.'},
+  'LED Desk Lamp with Charger':{price:'Rs. 2,199',description:'A modern desk lamp designed to provide focused light for reading, studying and working.'},
+  'LED Desk Lamp':{price:'Rs. 2,199',description:'A modern desk lamp designed to provide focused light for reading, studying and working.'},
+  'Wireless Headphones':{price:'₹1,299',description:'Enjoy wireless listening with comfortable headphones for music, calls and daily use.'},
+  'Running Shoes':{price:'₹2,499',description:'Comfortable running shoes for daily walks, workouts and casual wear.'},
+  'Ceramic Coffee Mug':{price:'₹399',description:'A reusable ceramic mug for coffee, tea and other hot drinks.'},
+  'Face Serum':{price:'₹749',description:'A daily skincare serum. Check the product packaging for ingredients and usage instructions.'},
+  'Smartwatch':{price:'₹3,999',description:'A practical smartwatch for checking notifications and tracking everyday activity.'},
+  'Cotton T-shirt':{price:'₹599',description:'A simple cotton T-shirt designed for comfortable everyday wear.'},
+  'Desk Lamp':{price:'₹1,199',description:'A compact desk lamp for reading, studying and working.'},
+  'Lipstick':{price:'₹349',description:'A cosmetic lipstick for everyday makeup. Check the product packaging for shade and ingredients.'}
+ };
+ if(title){
+  title.textContent=name;
+  document.title=name+' | Almari';
+  if(breadcrumb)breadcrumb.textContent='Home › Products › '+name;
+  const product=products[name];
   const price=document.querySelector('.pd .price');
-  if(price&&priceMap[safeName])price.firstChild.textContent=priceMap[safeName]+' ';
-  const image=typeof productImageFor==='function'?productImageFor(safeName):'';
+  if(price&&product)price.firstChild.textContent=product.price+' ';
+  const description=document.getElementById('d');
+  if(description)description.textContent=product?.description||'Product details will be added soon. Please check the product information before ordering.';
+  const image=typeof productImageFor==='function'?productImageFor(name):'';
   const big=document.querySelector('.big img');
   if(big&&image)big.src=image;
-  document.querySelectorAll('.thumbs img').forEach((img,i)=>{if(image)img.src=image});
+  document.querySelectorAll('.thumbs img').forEach(img=>{if(image)img.src=image});
  }
  let quantity=1;
  const q=document.getElementById('q'),plus=document.getElementById('p'),minus=document.getElementById('m');
