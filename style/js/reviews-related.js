@@ -31,7 +31,7 @@
    observeReveals();
   }catch(e){console.error('Product reviews/related products could not load',e)}
  }
- function observeReveals(){const els=document.querySelectorAll('.reveal:not(.revealed)');if(!('IntersectionObserver'in window)){els.forEach(x=>x.classList.add('revealed'));return}const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('revealed');io.unobserve(e.target)}}),{threshold:.08});els.forEach(x=>io.observe(x))}
+ function observeReveals(){document.querySelectorAll('.pc,.pd,.banner,.order-card').forEach(el=>el.classList.add('reveal'));const els=document.querySelectorAll('.reveal:not(.revealed)');if(!('IntersectionObserver'in window)){els.forEach(x=>x.classList.add('revealed'));return}const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('revealed');io.unobserve(e.target)}}),{threshold:.08});els.forEach(x=>io.observe(x))}
  document.addEventListener('click',async e=>{const b=e.target.closest('.review-order-button');if(!b)return;try{const fb=await window.almariFirebaseReady;if(!fb.auth.currentUser){location.href='login.html';return}reviewDialog(fb,b)}catch(err){console.error(err);alert('Please sign in to submit a review.')}});
  document.addEventListener('DOMContentLoaded',()=>{observeReveals();if(document.querySelector('.pd'))window.almariFirebaseReady.then(renderProductExtras).catch(console.error)});
 })();
