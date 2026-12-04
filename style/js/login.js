@@ -7,6 +7,10 @@ let createAccount=new URLSearchParams(location.search).get('mode')==='signup';
 function renderAuthMode(){
  const b=form?.querySelector('button');
  const h=document.querySelector('.box h1');
+ const nameWrap=document.getElementById('signup-name-wrap');
+ const nameInput=document.getElementById('signup-name');
+ if(nameWrap)nameWrap.hidden=!createAccount;
+ if(nameInput)nameInput.required=createAccount;
  if(b)b.textContent=createAccount?'Create Account':'Login';
  if(signup)signup.textContent=createAccount?'Already registered? Login':'Sign Up';
  if(h)h.textContent=createAccount?'Create your Almari account':'Welcome Back';
@@ -32,7 +36,9 @@ if(form)form.addEventListener('submit',async e=>{
  e.preventDefault();
  const email=form.querySelector('input[type=email]')?.value.trim();
  const password=document.getElementById('pw')?.value||'';
+ const fullName=document.getElementById('signup-name')?.value.trim()||'';
  if(!email||!password){almariToast('Enter your email and password.');return}
+ if(createAccount&&!fullName){almariToast('Enter your full name.');return}
  if(createAccount&&password.length<6){almariToast('Password must contain at least 6 characters.');return}
  const b=form.querySelector('button');
  if(b){b.disabled=true;b.textContent='Please wait…'}
@@ -41,10 +47,15 @@ if(form)form.addEventListener('submit',async e=>{
   const result=createAccount
    ?await fb.auth.createUserWithEmailAndPassword(email,password)
    :await fb.auth.signInWithEmailAndPassword(email,password);
+  // Store each new customer's name under their own Firebase UID.
+  if(createAccount&&fullName){
+   try{await result.user.updateProfile({displayName:fullName})}catch(profileNameError){console.warn('Auth display name update skipped:',profileNameError)}
+  }
   // Profile metadata is useful but must not block a successful Firebase Auth session.
   try{
    await fb.db.ref('users/'+result.user.uid).update({
     email:result.user.email||email,
+    ...(createAccount&&fullName?{displayName:fullName}:{}),
     updatedAt:firebase.database.ServerValue.TIMESTAMP
    });
   }catch(profileError){console.warn('Almari profile metadata sync skipped:',profileError)}
