@@ -34,6 +34,32 @@ document.addEventListener('DOMContentLoaded',()=>{
   if(big&&image)big.src=image;
   document.querySelectorAll('.thumbs img').forEach(img=>{if(image)img.src=image});
  }
+
+ // Load admin-created products from the shared Firebase catalog by product ID.
+ const productId=params.get('id');
+ if(productId){
+  window.almariFirebaseReady.then(async fb=>{
+   const snap=await fb.db.ref('products/'+productId).once('value'),p=snap.val();
+   if(!p||p.active===false){if(title)title.textContent='Product not available';return}
+   if(title)title.textContent=p.name||'Product';
+   document.title=(p.name||'Product')+' | Almari';
+   if(breadcrumb)breadcrumb.textContent='Home › '+(p.category||'Products')+' › '+(p.name||'Product');
+   const price=document.querySelector('.pd .price');
+   if(price)price.textContent='PKR '+Number(p.price||0).toLocaleString('en-PK');
+   const description=document.getElementById('d');if(description)description.textContent=p.description||'No description available.';
+   const big=document.querySelector('.big img');
+   if(big&&p.image){big.src=p.image;big.alt=p.name||'Product image';big.onerror=()=>{big.onerror=null;big.alt='Product image unavailable'}}
+   document.querySelectorAll('.thumbs img').forEach(img=>{if(p.image){img.src=p.image;img.alt=(p.name||'Product')+' image'}});
+   const addButtons=document.querySelectorAll('.pd .btn');
+   addButtons.forEach(btn=>btn.addEventListener('click',()=>{
+    const item={name:p.name||'Product',price:'PKR '+Number(p.price||0).toLocaleString('en-PK'),image:p.image||'',qty:Number(document.getElementById('q')?.textContent)||1,productId};
+    const cart=almariGet('cart',[]),existing=cart.find(x=>x.productId===productId);
+    if(existing)existing.qty+=item.qty;else cart.push(item);
+    almariSet('cart',cart);updateCartCount();almariToast((p.name||'Product')+' added to cart');
+   }));
+  }).catch(e=>console.error('Could not load product from Firebase',e));
+ }
+
  let quantity=1;
  const q=document.getElementById('q'),plus=document.getElementById('p'),minus=document.getElementById('m');
  if(plus&&q)plus.addEventListener('click',()=>{quantity++;q.textContent=quantity});
