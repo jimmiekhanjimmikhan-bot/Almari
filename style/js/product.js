@@ -4,22 +4,15 @@ document.addEventListener('DOMContentLoaded',()=>{
  const title=document.querySelector('.pd h2');
  const breadcrumb=document.querySelector('.wrap > p');
  const products={
-  'Wireless Earbuds Pro':{price:'Rs. 3,499',description:'Enjoy clear wireless audio in a compact design, with a comfortable fit for music, calls and everyday use.'},
-  'Smart Watch Series X':{price:'Rs. 7,999',description:'Track your daily activity, check notifications and stay connected with a stylish smartwatch designed for everyday use.'},
-  "Men's Running Sneakers":{price:'Rs. 4,299',description:'Lightweight running sneakers designed for everyday comfort, walking and active use.'},
-  'Kitchen Blender 500W':{price:'Rs. 5,499',description:'A practical 500W kitchen blender for preparing smoothies, sauces and everyday kitchen mixes.'},
-  'Travel Backpack Waterproof':{price:'Rs. 2,899',description:'A versatile water-resistant backpack with useful storage for commuting, travel and everyday carry.'},
-  'LED Desk Lamp with Charger':{price:'Rs. 2,199',description:'A modern desk lamp designed to provide focused light for reading, studying and working.'},
-  'LED Desk Lamp':{price:'Rs. 2,199',description:'A modern desk lamp designed to provide focused light for reading, studying and working.'},
-  'Wireless Headphones':{price:'₹1,299',description:'Enjoy wireless listening with comfortable headphones for music, calls and daily use.'},
-  'Running Shoes':{price:'₹2,499',description:'Comfortable running shoes for daily walks, workouts and casual wear.'},
-  'Ceramic Coffee Mug':{price:'₹399',description:'A reusable ceramic mug for coffee, tea and other hot drinks.'},
-  'Face Serum':{price:'₹749',description:'A daily skincare serum. Check the product packaging for ingredients and usage instructions.'},
-  'Smartwatch':{price:'₹3,999',description:'A practical smartwatch for checking notifications and tracking everyday activity.'},
-  'Cotton T-shirt':{price:'₹599',description:'A simple cotton T-shirt designed for comfortable everyday wear.'},
-  'Desk Lamp':{price:'₹1,199',description:'A compact desk lamp for reading, studying and working.'},
-  'Lipstick':{price:'₹349',description:'A cosmetic lipstick for everyday makeup. Check the product packaging for shade and ingredients.'}
- };
+  'Terracotta Ripple Planter':{price:'PKR 1,850',description:'A hand-finished terracotta planter with a soft ripple texture and warm clay tone. Ideal for small indoor plants, herbs and shelf styling.',image:'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=700&q=80'},
+  'Amber Glow Table Lantern':{price:'PKR 3,200',description:'A warm amber glass table lantern that creates a soft evening glow on side tables, shelves and covered patios.',image:'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=700&q=80'},
+  'Indigo Loom Cushion Pair':{price:'PKR 2,450',description:'A pair of textured indigo cushion covers with a woven finish, designed to add a calm accent to sofas and beds.',image:'https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&w=700&q=80'},
+  'Olive Weave Storage Basket':{price:'PKR 1,650',description:'A handwoven olive-toned basket for organizing throws, magazines, toys and everyday household items.',image:'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=700&q=80'},
+  'Marble Edge Serving Board':{price:'PKR 2,900',description:'A polished serving board with a natural marble edge, suitable for presenting snacks, cheese and small dishes.',image:'https://images.unsplash.com/photo-1603199506016-b9a594b593c0?auto=format&fit=crop&w=700&q=80'},
+  'Sandstone Linen Throw':{price:'PKR 3,750',description:'A soft sandstone-colored linen-blend throw for layering across a sofa, reading chair or bed.',image:'https://images.unsplash.com/photo-1616486029423-aaa4789e8c9a?auto=format&fit=crop&w=700&q=80'},
+  'Celadon Arc Vase':{price:'PKR 2,150',description:'A sculptural celadon ceramic vase with a curved silhouette, made for dried stems or display on its own.',image:'https://images.unsplash.com/photo-1578500494198-246f612d3b3d?auto=format&fit=crop&w=700&q=80'},
+  'Copper Rim Tea Canister':{price:'PKR 1,250',description:'A lidded tea canister with a copper-tone rim to keep tea bags and loose leaves neatly stored.',image:'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=700&q=80'}
+ };;
  if(title){
   title.textContent=name;
   document.title=name+' | Almari';
@@ -29,9 +22,9 @@ document.addEventListener('DOMContentLoaded',()=>{
   if(price&&product)price.firstChild.textContent=product.price+' ';
   const description=document.getElementById('d');
   if(description)description.textContent=product?.description||'Product details will be added soon. Please check the product information before ordering.';
-  const image=typeof productImageFor==='function'?productImageFor(name):'';
+  const image=product?.image||'';
   const big=document.querySelector('.big img');
-  if(big&&image)big.src=image;
+  if(big&&image){big.src=image;big.alt=name;}
   document.querySelectorAll('.thumbs img').forEach(img=>{if(image)img.src=image});
  }
 
